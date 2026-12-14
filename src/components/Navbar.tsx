@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { NAV_PRIMARY, SITE } from "@/lib/constants";
+import { NAV_PRIMARY } from "@/lib/constants";
 import CartButton from "./CartButton";
+import Logo from "./Logo";
 
 type Variant = "transparent" | "solid";
 
@@ -33,14 +34,7 @@ export default function Navbar({ variant = "transparent" }: { variant?: Variant 
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 sm:px-8 sm:py-4">
-        <Link
-          href="/"
-          className="display text-xl tracking-tight text-ink sm:text-2xl"
-          onClick={() => setOpen(false)}
-        >
-          {SITE.name}
-          <sup className="ml-0.5 text-[10px] align-super text-ink-soft">®</sup>
-        </Link>
+        <Logo onClick={() => setOpen(false)} />
 
         {/* Desktop */}
         <div className="hidden items-center gap-9 md:flex">

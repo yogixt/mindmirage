@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Logo from "./Logo";
 import { useEffect, useRef } from "react";
 import {
-  NAV_FOOTER_ABOUT,
+  FOOTER_TRUST_LINE,
   NAV_FOOTER_ENGAGE,
-  NAV_FOOTER_RESEARCH,
-  NAV_FOOTER_SIT,
+  NAV_FOOTER_EXPLORE,
+  NAV_FOOTER_READ,
   SANSKRIT,
   SITE,
 } from "@/lib/constants";
@@ -93,10 +94,7 @@ export default function FooterHero() {
         <div className="relative overflow-hidden bg-paper-deep px-6 sm:px-10 py-5 sm:py-5 flex flex-col lg:col-span-3">
           {/* Brand badge */}
           <div className="flex items-center justify-between gap-4">
-            <Link href="/" className="display text-2xl sm:text-3xl text-ink">
-              {SITE.name}
-              <sup className="ml-0.5 text-[10px] text-ink-faint">®</sup>
-            </Link>
+            <Logo full />
             <span className="inline-flex items-center gap-2 border border-ink/15 bg-paper px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-ink-soft">
               <span className="size-1.5 bg-saffron" aria-hidden />
               Rishikesh · India
@@ -109,12 +107,13 @@ export default function FooterHero() {
           </p>
 
           {/* Link grid */}
-          <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-5 sm:grid-cols-4">
-            <FooterColumn title="Sit with Us" color="text-saffron" links={NAV_FOOTER_SIT} />
-            <FooterColumn title="About" color="text-green-700" links={NAV_FOOTER_ABOUT} />
-            <FooterColumn title="Research" color="text-[#B8862B]" links={NAV_FOOTER_RESEARCH} />
-            <FooterColumn title="Engage" color="text-red-700" links={NAV_FOOTER_ENGAGE} />
+          <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-5 sm:grid-cols-3">
+            <FooterColumn title="Explore" color="text-saffron" links={NAV_FOOTER_EXPLORE} />
+            <FooterColumn title="Read" color="text-gold" links={NAV_FOOTER_READ} />
+            <FooterColumn title="Engage" color="text-saffron" links={NAV_FOOTER_ENGAGE} />
           </div>
+
+          <p className="mt-5 text-xs italic text-ink-soft">{FOOTER_TRUST_LINE}</p>
 
           {/* Spacer pushes the copyright row to the bottom on tall screens */}
           <div className="flex-1" />
@@ -163,7 +162,7 @@ function FooterColumn({
       </h3>
       <ul className="mt-2.5 space-y-1.5">
         {links.map((l) => (
-          <li key={l.href}>
+          <li key={l.href + l.label}>
             <Link
               href={l.href}
               className="text-sm font-semibold text-ink transition-colors hover:text-saffron"

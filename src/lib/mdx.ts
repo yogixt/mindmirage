@@ -47,26 +47,55 @@ export function readMDX<T extends Record<string, unknown>>(
   };
 }
 
-export type BlogFrontmatter = {
+export const ARTICLE_CATEGORIES = [
+  "Scripture",
+  "Yoga",
+  "Āyurveda",
+  "Jyotiṣa",
+  "Women in the Tradition",
+  "Reflections",
+] as const;
+
+export type ArticleFrontmatter = {
   title: string;
   date: string;
   author?: string;
-  type?: "blog" | "note" | "teaching" | "quiz" | "announcement";
+  /** e.g. "Intern, 2026" */
+  authorRole?: string;
+  authorBio?: string;
+  authorPhoto?: string;
+  category?: (typeof ARTICLE_CATEGORIES)[number];
+  /** Only "published" (or no status, for older posts) appears on the site.
+     Interns commit drafts; the editor or Guruji sets "published". */
+  status?: "draft" | "review" | "published";
+  reviewedBy?: string;
   tags?: string[];
   excerpt?: string;
   image?: string;
+  imageAlt?: string;
   sanskrit?: string;
   translation?: string;
 };
 
-export function listBlog(): MDXEntry<BlogFrontmatter>[] {
-  return listMDX<BlogFrontmatter>("blog").sort((a, b) => {
-    const da = new Date(a.frontmatter.date).getTime();
-    const db = new Date(b.frontmatter.date).getTime();
-    return db - da;
-  });
+export type Article = MDXEntry<ArticleFrontmatter> & { readingMinutes: number };
+
+export function listArticles(): Article[] {
+  return listMDX<ArticleFrontmatter>("articles")
+    .filter((a) => (a.frontmatter.status ?? "published") === "published")
+    .map(withReadingTime)
+    .sort(
+      (a, b) =>
+        new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime(),
+    );
 }
 
-export function readBlog(slug: string) {
-  return readMDX<BlogFrontmatter>("blog", slug);
+export function readArticle(slug: string): Article | null {
+  const a = readMDX<ArticleFrontmatter>("articles", slug);
+  if (!a || (a.frontmatter.status ?? "published") !== "published") return null;
+  return withReadingTime(a);
+}
+
+function withReadingTime(a: MDXEntry<ArticleFrontmatter>): Article {
+  const words = a.content.split(/\s+/).filter(Boolean).length;
+  return { ...a, readingMinutes: Math.max(1, Math.round(words / 200)) };
 }

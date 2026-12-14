@@ -12,7 +12,7 @@ import { CATALOG, MONTHLY_LIVE } from "@/lib/constants";
 
 export function generateStaticParams() {
   // Per-level items are purchasable but not standalone pages.
-  return CATALOG.filter((c) => !c.isLevel).map((c) => ({ slug: c.slug }));
+  return CATALOG.filter((c) => !c.isLevel && c.tradition !== "Publication").map((c) => ({ slug: c.slug }));
 }
 
 /* Per-course search titles and descriptions — each targets the phrases
@@ -86,6 +86,8 @@ export default async function CoursePage(
   if (!course) notFound();
   // A per-level item isn't a page of its own — send it to the parent program.
   if (course.isLevel && course.parentSlug) redirect(`/programs/${course.parentSlug}`);
+  // Books in the basket link here; their page lives under /publications.
+  if (course.tradition === "Publication") redirect(`/publications/${slug.replace(/^book-/, "")}`);
 
   const liveVariant = MONTHLY_LIVE.find((l) => l.parentSlug === course.slug);
 

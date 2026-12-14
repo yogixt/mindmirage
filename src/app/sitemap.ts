@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { COURSES, SITE } from "@/lib/constants";
-import { listBlog } from "@/lib/mdx";
+import { listArticles } from "@/lib/mdx";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -14,12 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/books",
     "/faq",
     "/vageshwari",
-    "/blog",
+    "/articles",
+    "/publications",
     "/research",
     "/events",
     "/meditation",
     "/yoga",
-    "/ashtanga-hridayam",
+    
     "/about-us",
     "/our-team",
     "/internship",
@@ -41,8 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   let posts: MetadataRoute.Sitemap = [];
   try {
-    posts = listBlog().map((p) => ({
-      url: `${SITE.url}/blog/${p.slug}`,
+    posts = listArticles().map((p) => ({
+      url: `${SITE.url}/articles/${p.slug}`,
       lastModified: new Date(p.frontmatter.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,

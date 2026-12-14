@@ -45,6 +45,7 @@ const kalam = Kalam({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  manifest: "/site.webmanifest",
   title: {
     default: `${SITE.name} India, Vedic & Indian Philosophy Courses from Rishikesh`,
     template: `%s · ${SITE.name}`,
@@ -84,7 +85,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#64161C",
 };
 
 export default function RootLayout({

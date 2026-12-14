@@ -3,13 +3,12 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import VideoHero from "@/components/VideoHero";
 import FooterHero from "@/components/FooterHero";
-import SanskritVerse from "@/components/SanskritVerse";
-import EventHighlights from "@/components/EventHighlights";
-import CourseCard from "@/components/CourseCard";
+import GurujiFrame from "@/components/GurujiFrame";
+import KutirGallery from "@/components/KutirGallery";
 import Divider from "@/components/Divider";
 
 import EditorialHeader from "@/components/EditorialHeader";
-import { SANSKRIT, THREE_PATHS, COURSES } from "@/lib/constants";
+import { SANSKRIT, THREE_PATHS, UPCOMING, GALLERY } from "@/lib/constants";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = {
@@ -58,6 +57,7 @@ export const metadata = {
 };
 
 export default function HomePage() {
+  const upcoming = UPCOMING.filter((u) => u.active);
   return (
     <>
       <JsonLd />
@@ -71,6 +71,14 @@ export default function HomePage() {
             className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center"
             style={{ paddingTop: "8rem", paddingBottom: "6rem" }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/mind-mirage-symbol.svg"
+              alt=""
+              width={56}
+              height={56}
+              className="animate-fade-rise mx-auto size-14"
+            />
             <p className="eyebrow animate-fade-rise mt-4">
               Mind Mirage · Rishikesh · est. {new Date().getFullYear() - 4}
             </p>
@@ -94,7 +102,7 @@ export default function HomePage() {
 
             <div className="animate-fade-rise-delay-3 mt-5">
               <Link
-                href="#offerings"
+                href="#paths"
                 className="text-xs uppercase tracking-[0.25em] text-ink-faint transition-colors hover:text-ink"
               >
                 ↓ scroll
@@ -103,14 +111,56 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ──────────  2. EVENT HIGHLIGHTS  ────────── */}
-        <EventHighlights />
+        {/* ──────────  2. UPCOMING AT THE KUṬĪR  ────────── */}
+        {upcoming.length > 0 && (
+          <section className="bg-paper px-6 py-12 sm:py-16">
+            <div className="mx-auto max-w-6xl">
+              <p className="deva text-lg text-gold">आगामी</p>
+              <h2 className="display mt-1 text-3xl text-ink sm:text-4xl">Upcoming at the Kuṭīr</h2>
+              <ul
+                className={`mt-8 grid gap-6 ${
+                  upcoming.length > 1
+                    ? "snap-x snap-mandatory auto-cols-[min(88%,640px)] grid-flow-col overflow-x-auto pb-4"
+                    : ""
+                }`}
+              >
+                {upcoming.map((u) => (
+                  <li
+                    key={u.title}
+                    className="grid snap-start overflow-hidden rounded-3xl border border-ink/[0.06] bg-paper-warm md:grid-cols-[minmax(0,320px)_1fr]"
+                  >
+                    <div className="relative aspect-[4/5] md:aspect-auto">
+                      <Image src={u.poster} alt={u.posterAlt} fill sizes="(min-width: 768px) 320px, 90vw" className="object-cover" />
+                    </div>
+                    <div className="flex flex-col justify-center p-6 sm:p-10">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full border border-saffron/25 bg-saffron/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-saffron">
+                          {u.mode}
+                        </span>
+                        <span className="eyebrow">{u.startDate}</span>
+                      </div>
+                      {u.deva && <p className="deva mt-5 text-2xl text-ink">{u.deva}</p>}
+                      <h3 className="display mt-1 text-3xl text-ink">{u.title}</h3>
+                      <p className="mt-3 text-base leading-relaxed text-ink-soft">{u.description}</p>
+                      <Link
+                        href={u.href}
+                        className="mt-6 w-fit rounded-full bg-saffron px-7 py-3 text-sm font-semibold text-paper transition-transform hover:scale-[1.03]"
+                      >
+                        {u.cta ?? "Reserve your place →"}
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* ──────────  3. THREE PATHS  ────────── */}
-        <section className="relative overflow-hidden bg-paper py-10 px-6 sm:py-14">
+        <section id="paths" className="relative overflow-hidden bg-paper py-12 px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <EditorialHeader
-              eyebrow="§ 01 · Three paths · one journey"
+              eyebrow="Three paths · one journey"
               title={
                 <>
                   Choose the rhythm{" "}
@@ -125,29 +175,27 @@ export default function HomePage() {
                 <Link
                   key={p.iast}
                   href={p.href}
-                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/[0.06] bg-paper p-6 transition-all duration-500 hover:-translate-y-2 hover:border-saffron/20 hover:shadow-[0_24px_80px_-32px_rgba(192,83,31,0.12)]"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/[0.06] bg-paper p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_24px_80px_-32px_rgba(100,22,28,0.18)]"
                 >
-                  {/* Numbered marker */}
                   <div className="flex items-center justify-between">
-                    <span className="display text-4xl text-ink/[0.06] transition-colors duration-300 group-hover:text-saffron/15">
+                    <span className="display text-4xl text-ink/[0.08] transition-colors duration-500 group-hover:text-gold/40">
                       0{i + 1}
                     </span>
-                    <span className="rounded-full bg-paper-warm px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
-                      Path {i + 1}
+                    <span className="rounded-full border border-saffron/25 bg-saffron/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-saffron">
+                      {p.mode}
                     </span>
                   </div>
 
-                  <p className="deva mt-6 text-2xl text-ink">{p.deva}</p>
-                  <p className="sanskrit-italic mt-1 text-base text-ink-soft">{p.iast}</p>
-                  <h3 className="display mt-4 text-xl text-ink">{p.en}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
+                  <h3 className="display mt-6 text-2xl text-ink">{p.en}</h3>
+                  <p className="mt-1 text-base text-ink-soft">
+                    <span className="deva">{p.deva}</span>
+                    <span className="sanskrit-italic"> · {p.iast}</span>
+                  </p>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">
                     {p.description}
                   </p>
-                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-saffron transition-transform duration-300 group-hover:translate-x-1">
-                    Begin this path
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform duration-300 group-hover:translate-x-0.5">
-                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-saffron transition-transform duration-500 group-hover:translate-x-1">
+                    Begin this path →
                   </div>
                 </Link>
               ))}
@@ -155,116 +203,85 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ──────────  5. OFFERINGS  ────────── */}
-        <section id="offerings" className="relative overflow-hidden bg-paper-warm py-10 px-6 sm:py-14">
-          <div className="relative mx-auto max-w-6xl">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <EditorialHeader
-                eyebrow="§ 02 · Offerings"
-                title={
-                  <>
-                    Every tradition,{" "}
-                    <span className="italic text-saffron">one teacher.</span>
-                  </>
-                }
-                subtitle="From Patañjali's Yoga Sūtras to Nāgārjuna's Madhyamaka, each course is held in the gurukulam rhythm."
-              />
-              <Link
-                href="/programs"
-                className="shrink-0 rounded-full bg-saffron px-6 py-2.5 text-sm font-semibold text-paper transition-transform hover:scale-[1.03]"
-              >
-                View all →
-              </Link>
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {COURSES.slice(0, 6).map((c, i) => (
-                <CourseCard key={c.slug} course={c} index={i} />
-              ))}
-            </div>
+        {/* ──────────  4. ABOUT MIND MIRAGE  ────────── */}
+        <section className="relative overflow-hidden bg-paper-warm px-6 py-16 sm:py-24">
+          <Image
+            src="/hero-poster.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.07]"
+          />
+          <div className="relative mx-auto max-w-3xl text-center">
+            <p className="eyebrow">
+              <span className="deva normal-case tracking-normal">मन का दर्पण</span> · Mind Mirage
+            </p>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl" style={{ letterSpacing: "-0.02em" }}>
+              A mirror held up <span className="italic text-saffron">to the mind.</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink-soft sm:text-xl">
+              Mind Mirage is an initiative by women, for women — a space where the scriptural wisdom
+              of Bhārata is studied, contemplated and lived. Rooted in Guru-Śiṣya Paramparā and
+              grounded in the classical texts, we exist so that every woman who seeks this knowledge
+              may find a teacher, a community, and a path home to herself.
+            </p>
+            <Link
+              href="/about-us"
+              className="mt-8 inline-block text-sm font-semibold text-saffron underline-offset-4 hover:underline"
+            >
+              Read our story →
+            </Link>
           </div>
         </section>
 
-        {/* ──────────  6. ACHARYA JI  ────────── */}
-        <section className="relative w-full overflow-hidden bg-paper lg:min-h-[820px]">
-          {/* Background image container — stacks vertically on mobile, full-bleed on desktop */}
-          <div className="relative h-[400px] w-full sm:h-[500px] lg:absolute lg:inset-0 lg:h-full">
-            <Image
-              src="/acharya-ji.jpg"
-              alt="Acharya Bhagyashree Joshi Ji, Vedanta teacher at Advaita Sadhana Kutir, Rishikesh"
-              fill
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: "28% 15%" }}
-              priority
-            />
-            {/* Smooth desktop gradient — fades from white on the right (text side) to transparent on the left (subject side) */}
-            <div
-              className="absolute inset-0 hidden lg:block"
-              style={{
-                background:
-                  "linear-gradient(to left, #FFFFFF 0%, #FFFFFF 30%, rgba(255,255,255,0.85) 38%, rgba(255,255,255,0.5) 48%, rgba(255,255,255,0.15) 56%, transparent 64%)",
-              }}
-            />
-          </div>
-
-          {/* Text content — stacks below image on mobile, overlays and aligns to the right on desktop */}
-          <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-6 py-12 sm:py-16 lg:absolute lg:inset-0 lg:items-end lg:py-0">
-            <div className="max-w-lg sm:max-w-xl">
-              {/* Devanagari — subtle offset above heading */}
-              <p className="deva pl-16 text-xl text-ink/90 sm:pl-24 sm:text-2xl lg:pl-28 lg:text-[1.65rem]">
-                आचार्य भाग्यश्री जोशी जी
+        {/* ──────────  5. GURUJI  ────────── */}
+        <section className="bg-paper px-6 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[260px_1fr]">
+            <GurujiFrame />
+            <div>
+              <p className="eyebrow">
+                Our Guru · <span className="deva normal-case tracking-normal">गुरु</span>
               </p>
-
-              <h2
-                className="display mt-1 text-[3.5rem] leading-[0.88] text-ink sm:text-7xl lg:text-[5.5rem]"
-                style={{ letterSpacing: "-0.03em" }}
-              >
-                Acharya
-                <br />
-                <span className="italic text-saffron">Bhagyashree</span>
-                <br />
-                <span className="italic">Joshi Ji</span>
+              <h2 className="display mt-3 text-4xl text-ink sm:text-5xl" style={{ letterSpacing: "-0.02em" }}>
+                Acharya Dr. Bhagyashree <span className="italic text-saffron">Joshi Ji</span>
               </h2>
-
-              {/* Brush stroke underline */}
-              <svg
-                viewBox="0 0 320 14"
-                className="mt-4 h-3.5 w-64 text-saffron/70 sm:w-80"
-                aria-hidden
-              >
-                <path
-                  d="M2 10 Q 80 2, 160 4 T 318 7"
-                  stroke="currentColor"
-                  strokeWidth="5"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              <p className="mt-5 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
-                A teacher in the Advaita lineage of Adi Shankarācārya,
-                weaving Yoga, Vedānta, and Sanskrit into the contemporary
-                sādhak&apos;s life, in the warmth of the Guru Śiṣya Paramparā.
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
+                A teacher in the Advaita lineage of Adi Shankarācārya, weaving Yoga, Vedānta, and
+                Sanskrit into the contemporary sādhak&apos;s life, in the warmth of the Guru-Śiṣya
+                Paramparā.
               </p>
-
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/our-team"
-                  className="rounded-full bg-saffron px-8 py-3.5 text-sm font-medium text-paper transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-saffron/20"
+                  href="/about-us#guruji"
+                  className="rounded-full bg-saffron px-7 py-3 text-sm font-semibold text-paper transition-transform hover:scale-[1.03]"
                 >
-                  Know more
+                  Know more →
                 </Link>
                 <Link
                   href="/sit-with-guruji"
-                  className="rounded-full border border-ink/20 bg-white/60 px-8 py-3.5 text-sm text-ink backdrop-blur-sm transition-all duration-300 hover:border-saffron hover:text-saffron"
+                  className="rounded-full border border-ink/20 px-7 py-3 text-sm text-ink transition-colors hover:border-saffron hover:text-saffron"
                 >
-                  Sit with her
+                  Sit with her →
                 </Link>
               </div>
             </div>
           </div>
         </section>
+
+        {/* ──────────  6. LIFE AT THE KUṬĪR  ────────── */}
+        {GALLERY.length >= 3 && (
+          <section className="bg-paper-warm px-6 py-16 sm:py-20">
+            <div className="mx-auto max-w-6xl">
+              <h2 className="display text-3xl text-ink sm:text-4xl">Life at the Kuṭīr</h2>
+              <p className="mt-2 text-base text-ink-soft">
+                Moments of study, practice and satsaṅga from Advaita Sādhanā Kuṭīr, Rishikesh.
+              </p>
+              <div className="mt-8">
+                <KutirGallery tiles={GALLERY} />
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ──────────  7. VIDEO-BG FOOTER  ────────── */}
         <FooterHero />

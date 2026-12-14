@@ -57,38 +57,57 @@ export const SANSKRIT = {
 /* ────────────  Navigation  ──────────── */
 
 export const NAV_PRIMARY = [
-  { href: "/about-us", label: "About" },
-  { href: "/collaboration", label: "Collaboration" },
   { href: "/programs", label: "Offerings" },
+  { href: "/about-us", label: "About" },
+  { href: "/publications", label: "Publications" },
+  { href: "/vageshwari", label: "Brahmāvādinī" },
   { href: "/contact", label: "Reach Us" },
-  { href: "/vageshwari", label: "Brahmavadini" },
 ] as const;
 
-export const NAV_FOOTER_SIT = [
-  { href: "/mentorship", label: "Mentorship" },
-  { href: "/consultation", label: "Consultation" },
-] as const;
-
-export const NAV_FOOTER_ABOUT = [
-  { href: "/about-us", label: "About Us" },
+export const NAV_FOOTER_EXPLORE = [
+  ...NAV_PRIMARY,
   { href: "/our-team", label: "Our Team" },
   { href: "/events", label: "Events & Retreats" },
 ] as const;
 
-export const NAV_FOOTER_RESEARCH = [
-  { href: "/research#publications", label: "Publications" },
-  { href: "/research#bibliography", label: "Bibliography" },
-  { href: "/collaboration", label: "Collaboration" },
-  { href: "/research", label: "All Research" },
+export const NAV_FOOTER_READ = [
+  { href: "/articles", label: "Articles" },
+  { href: "/publications", label: "Publications" },
+  { href: "/vageshwari", label: "Brahmāvādinī" },
+  { href: "/research", label: "Research" },
 ] as const;
 
 export const NAV_FOOTER_ENGAGE = [
-  { href: "/vageshwari", label: "Brahmavadini" },
+  { href: "/sit-with-guruji", label: "Sit with Us" },
+  { href: "/mentorship", label: "Mentorship" },
+  { href: "/consultation", label: "Consultation" },
   { href: "/internship", label: "Internship" },
   { href: "/volunteer", label: "Karma Yoga" },
   { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
 ] as const;
+
+export const FOOTER_TRUST_LINE =
+  "An initiative by women, for women · Rooted in classical texts · Guru-Śiṣya Paramparā";
+
+/* ────────────  Team (About · #team)  ────────────
+   Add members as the client sends names, roles, photos and bios. */
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  contribution: string;
+  bio?: string;
+  photo?: string;
+  quote?: string;
+};
+
+export const TEAM: TeamMember[] = [
+  {
+    name: "Divyangana Ji",
+    role: "Teacher, Jyotiṣa",
+    contribution: "Teaches the beginner Jyotiṣa course and Jyotiṣa consultations.",
+  },
+];
 
 /* ────────────  Three Paths  ──────────── */
 
@@ -96,28 +115,61 @@ export const THREE_PATHS = [
   {
     deva: "स्वाध्याय",
     iast: "Svādhyāya",
-    en: "Self Paced Study",
+    en: "Self-Paced Study",
+    mode: "Online",
     description:
       "Study at your own rhythm. Each lesson is sent to you as you complete the last, letting the teaching settle before the next arrives.",
-    href: "/programs",
+    href: "/programs#recorded",
   },
   {
     deva: "गुरुमुख",
     iast: "Guru Mukha",
     en: "From the Guru's Lips",
+    mode: "Online",
     description:
       "Live classes with the team on Zoom. Personal guidance, direct answers, the warmth of the traditional Guru Śiṣya Paramparā.",
-    href: "/sit-with-guruji",
+    href: "/programs#live",
   },
   {
     deva: "सत्सङ्ग",
     iast: "Satsaṅga",
     en: "In the Company of the Good",
+    mode: "Online & Offline",
     description:
       "Live Q&A and group satsang where sādhaks gather, listen, ask, and study together, held in the spirit of the gurukulam.",
     href: "/live-qa",
   },
 ] as const;
+
+/* ────────────  Homepage: Upcoming at the Kuṭīr  ────────────
+   Newest first. Set active: false (or delete) to take a post down; with no
+   active posts the section hides itself. */
+
+export type UpcomingPost = {
+  title: string;
+  deva?: string;
+  /** Poster image under /public, 4:5 or 16:9 */
+  poster: string;
+  posterAlt: string;
+  startDate: string;
+  mode: Mode;
+  description: string;
+  cta?: string;
+  href: string;
+  active: boolean;
+};
+
+export const UPCOMING: UpcomingPost[] = [];
+
+/* ────────────  Homepage: Life at the Kuṭīr  ────────────
+   Real photographs and short muted loops (<15 s, <4 MB, with a poster).
+   The section stays hidden until there are at least 3 tiles. */
+
+export type GalleryTile =
+  | { type: "photo"; src: string; alt: string; wide?: boolean }
+  | { type: "video"; src: string; poster: string; alt: string; wide?: boolean };
+
+export const GALLERY: GalleryTile[] = [];
 
 /* ────────────  Courses (self-paced)  ──────────── */
 
@@ -130,7 +182,15 @@ export type CourseLevel = {
   note?: string;
 };
 
+export type Mode = "Online" | "Online & Offline" | "Offline";
+
 export type Course = {
+  /** Where it is held; shown as the badge on listing cards. */
+  mode?: Mode;
+  /** Section on /programs. */
+  kind?: "live" | "recorded" | "personal";
+  /** Listing-card button text (defaults to "View course"). */
+  cta?: string;
   /** Delivery formats — all courses are self-paced; some also run live on Zoom. */
   formats?: readonly string[];
   slug: string;
@@ -180,6 +240,8 @@ export type Course = {
 export const COURSES: Course[] = [
   {
     slug: "bhagavad-gita",
+    kind: "live",
+    mode: "Online",
     formats: ["Live classes on Zoom", "Recorded"],
     title: "Bhagavad Gītā",
     deva: "भगवद्गीता",
@@ -225,6 +287,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "advaita-vedanta",
+    kind: "live",
+    mode: "Online",
     formats: ["Live classes on Zoom"],
     title: "Advaita Vedānta",
     deva: "अद्वैत वेदान्त",
@@ -285,11 +349,14 @@ export const COURSES: Course[] = [
   },
   {
     slug: "meditation",
+    kind: "personal",
+    mode: "Online & Offline",
+    cta: "Request a personal class",
     title: "Meditation · Dhyāna",
     deva: "ध्यान",
     tradition: "Classical & Tantric",
     excerpt:
-      "Meditation as the natural state, not a technique. Posture, breath, attention, and the quiet recognition of the witness, taught classically across three progressive levels.",
+      "A graded path into stillness: posture, breath and attention, taught one-on-one at the pace your practice needs.",
     subhead:
       "A graded path into stillness. Three levels, from settling the body and breath, through sustained attention, to the quiet recognition of the witness. Each level builds on the last.",
     formatTags: ["Live sessions", "Three levels · Level 1–3", "All levels welcome"],
@@ -312,7 +379,10 @@ export const COURSES: Course[] = [
   },
   {
     slug: "sankhya-darshan",
-    formats: ["Live classes on Zoom", "Recorded"],
+    kind: "recorded",
+    mode: "Online",
+    cta: "Begin self-study",
+    formats: ["Recorded classes for self-paced study. Each lesson opens as you complete the last."],
     title: "Sānkhya Darśan + Yoga Sūtras",
     deva: "सांख्य दर्शन · योगसूत्राणि",
     tradition: "Kapila's Sānkhya · Patañjali's Yoga",
@@ -320,7 +390,7 @@ export const COURSES: Course[] = [
       "The sister systems studied together, Sānkhya as theory and Yoga as practice. A one year course through the twenty five tattvas and Patañjali's 196 aphorisms, with booklist and study material included.",
     subhead:
       "Where other paths begin with devotion or ritual, Sānkhya begins with discernment, the twenty five tattvas that compose all of manifest existence, and Patañjali's Yoga Sūtras give that discernment its practice. Studied together over a full year, with booklist and study material included.",
-    formatTags: ["Live sessions with Guruji", "Recorded classes", "1 year · booklist + study material"],
+    formatTags: ["Recorded course", "Self-paced", "Online", "1 year · booklist + study material"],
     syllabus: [
       "Sānkhya, Puruṣa and Prakṛti",
       "The three guṇas, sattva, rajas, tamas",
@@ -349,7 +419,7 @@ export const COURSES: Course[] = [
       "Dr. Bhagyashree Joshi, carrying forward the classical understanding of Sānkhya received through her Guru Shishya lineage, and presenting it with the precision and clarity this ancient system demands.",
     noteBeforeBegin:
       "Sānkhya asks for patience more than any other darśan. It builds understanding layer by layer, tattva by tattva; Patañjali then turns that map into a practice. For the sādhak who stays with both, they offer something rare: not just a philosophy to believe, but a discernment that can be used, in every moment, to remember what is truly unbound.",
-    duration: "Live or recorded · 1 year",
+    duration: "Recorded · Self-paced · Online",
     prerequisites: "None. Booklist and study material included.",
     priceINR: 36000,
     priceForeignINR: 54000,
@@ -357,6 +427,9 @@ export const COURSES: Course[] = [
   },
   {
     slug: "buddhism",
+    kind: "recorded",
+    mode: "Online",
+    cta: "Begin self-study",
     title: "Buddhism",
     deva: "बौद्ध दर्शन",
     tradition: "Theravāda · Madhyamaka",
@@ -375,6 +448,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "lalita-for-women",
+    kind: "live",
+    mode: "Online",
     formats: ["Live classes on Zoom", "Recorded"],
     title: "Lalitā for Women",
     deva: "ललिता",
@@ -398,6 +473,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "jyotisha",
+    kind: "live",
+    mode: "Online",
     formats: ["Live · 1 on 1 on Zoom"],
     hideLevelsOnListing: true,
     title: "Jyotiṣa · Vedic Astrology",
@@ -453,15 +530,18 @@ export const COURSES: Course[] = [
   },
   {
     slug: "ayurveda",
-    formats: ["Live classes on Zoom", "Recorded"],
-    title: "Ayurveda · Aṣṭāṅga Hṛdayam",
+    kind: "recorded",
+    mode: "Online",
+    cta: "Begin self-study",
+    formats: ["Recorded classes for self-paced study. Each lesson opens as you complete the last."],
+    title: "Aṣṭāṅga Hṛdayam — Āyurveda",
     deva: "आयुर्वेद",
-    tradition: "Aṣṭāṅga Hṛdayam · Vāgbhaṭa",
+    tradition: "Aṣṭāṅga Hṛdayam — Āyurveda",
     excerpt:
-      "Not the disease, but the constitution, a complete philosophy of living in harmony with your own nature (Prakṛti), rooted in the Aṣṭāṅga Hṛdayam.",
+      "Vāgbhaṭa's classical synthesis of Āyurveda, beginning with the Sūtrasthāna: the Tridoṣa, Prakṛti, Agni, and the rhythms of daily and seasonal living.",
     subhead:
       "Where modern medicine often treats the symptom, Ayurveda asks a deeper question: what is the constitution of this particular being, and what balance does it need to thrive? A complete philosophy of living in harmony with your own nature and the rhythms of the world around you.",
-    formatTags: ["Live sessions with Guruji", "Recorded classes", "No background required"],
+    formatTags: ["Recorded course", "Self-paced", "Online"],
     syllabus: [
       "Tridoṣa, Vāta, Pitta, Kapha",
       "Introduction to the Aṣṭāṅga Hṛdayam",
@@ -489,18 +569,21 @@ export const COURSES: Course[] = [
       "Dr. Bhagyashree Joshi, teaching from the Aṣṭāṅga Hṛdayam and the broader Ayurvedic tradition, as received through her Guru Shishya Paramparā.",
     noteBeforeBegin:
       "Ayurveda is not a set of rules to follow, but a way of listening, to one's own body, its rhythms, and its needs. This course offers the classical foundation for that listening, so the wisdom of the Aṣṭāṅga Hṛdayam becomes not just knowledge, but a practice woven into daily life.",
-    duration: "Live or recorded · Aṣṭāṅga Hṛdayam",
+    duration: "Recorded · Self-paced · Online",
     prerequisites: "None. No background required.",
     priceINR: 8000,
   },
   {
     slug: "yoga-therapy",
-    formats: ["Live · 1 on 1 on Zoom"],
+    kind: "personal",
+    mode: "Online & Offline",
+    cta: "Request a personal class",
+    formats: ["1-on-1 · Online & Offline"],
     title: "Yoga Therapy",
     deva: "योग चिकित्सा",
     tradition: "Therapeutic Yoga · Cikitsā",
     excerpt:
-      "A structured therapeutic programme of twenty guided sessions, āsana, prāṇāyāma, and relaxation applied to your own body, breath, and needs, one on one.",
+      "A practice designed around your individual needs, drawing on āsana, prāṇāyāma and lifestyle from the yogic tradition. It supports medical care and does not replace it.",
     subhead:
       "Yoga not as a class to keep up with, but as therapy shaped to you, twenty guided one on one sessions applying āsana, prāṇāyāma, and deep relaxation to your own constitution, concerns, and pace.",
     formatTags: ["Live · 1 on 1 via Zoom", "20 sessions", "All levels"],
@@ -516,7 +599,7 @@ export const COURSES: Course[] = [
       "For anyone seeking a personal, therapeutic yoga practice, whether recovering, managing a specific concern, or simply wanting steady one on one guidance rather than a group class. All levels welcome.",
     noteBeforeBegin:
       "Therapy is not performance. Come as your body is today; each session meets you there and builds gently, at a pace your own healing allows.",
-    duration: "Live · 1 on 1 · 20 sessions",
+    duration: "1-on-1 · Online & Offline",
     prerequisites: "None. All levels welcome.",
     priceINR: 30000,
     priceForeignINR: 45000,
@@ -539,14 +622,18 @@ export type GuidanceSubject = {
   priceINR: number;
   priceForeignINR?: number;
   notes?: string;
+  /** Card line on /programs. */
+  excerpt?: string;
 };
 
 export const GUIDANCE_SUBJECTS: GuidanceSubject[] = [
   { slug: "bhagavad-gita-live", name: "Bhagavad Gītā · Live Monthly", deva: "भगवद्गीता", priceINR: 0, notes: "Monthly live cohort, Tue/Thu 7 pm IST" },
-  { slug: "pranayama", name: "Prāṇāyāma", deva: "प्राणायाम", priceINR: 7000, priceForeignINR: 10000 },
-  { slug: "asanas", name: "Āsanas", deva: "आसन", priceINR: 7000, priceForeignINR: 10000 },
-  { slug: "shatkarma", name: "Shatkarma", deva: "षट्कर्म", priceINR: 5000 },
-  { slug: "western-philosophy", name: "Western Philosophy", priceINR: 5000 },
+  { slug: "pranayama", name: "Prāṇāyāma", deva: "प्राणायाम", priceINR: 7000, priceForeignINR: 10000,
+    excerpt: "The regulation of breath, taught slowly and safely: from simple awareness of the breath to the classical techniques of the Haṭha Yoga tradition." },
+  { slug: "asanas", name: "Āsana", deva: "आसन", priceINR: 7000, priceForeignINR: 10000,
+    excerpt: "Posture as preparation for stillness. Alignment-based practice adapted to your body, so the body becomes a steady seat for the mind." },
+  { slug: "shatkarma", name: "Ṣaṭkarma", deva: "षट्कर्म", priceINR: 5000,
+    excerpt: "The six classical cleansing practices of Haṭha Yoga, introduced carefully and only under the direct guidance of a teacher." },
   { slug: "mentorship", name: "Mentorship", priceINR: 0, notes: "Application based, custom" },
   { slug: "counselling-grihasthashrama", name: "Grihasthāshrama · Couple Counselling", deva: "गृहस्थाश्रम", priceINR: 2000 },
   { slug: "counselling-rajaswala", name: "Rajaswalā · Preconception Counselling", deva: "रजस्वला", priceINR: 2000 },
@@ -563,12 +650,15 @@ export const SESSION_COURSES: Course[] = GUIDANCE_SUBJECTS.filter(
   (s) => s.priceINR && s.priceINR > 0 && !s.slug.startsWith("counselling-"),
 ).map((s) => ({
   slug: `1on1-${s.slug}`,
+  kind: "personal",
+  mode: "Online & Offline",
+  cta: "Request a personal class",
   title: s.name,
   deva: s.deva ?? "",
-  tradition: "Live on Zoom",
-  excerpt: `Eight live classes on Zoom, ${s.name}.`,
+  tradition: "Personal class",
+  excerpt: s.excerpt ?? `Eight one-on-one classes, ${s.name}.`,
   syllabus: [],
-  duration: "Eight live classes",
+  duration: "1-on-1 · Online & Offline",
   prerequisites: "None.",
   priceINR: s.priceINR as number,
   priceForeignINR: s.priceForeignINR,
@@ -595,6 +685,90 @@ export const BOOK_SETS: Course[] = [
   { slug: "booklist-intermediate", title: "Booklist · Intermediate", deva: "ग्रन्थसूची", tradition: "Booklist", excerpt: "The Intermediate booklist from the ashram.", syllabus: [], duration: "Shipped by the ashram", prerequisites: "None.", priceINR: 3500 },
   { slug: "booklist-advanced", title: "Booklist · Advanced", deva: "ग्रन्थसूची", tradition: "Booklist", excerpt: "The Advanced booklist from the ashram.", syllabus: [], duration: "Shipped by the ashram", prerequisites: "None.", priceINR: 5000 },
 ];
+
+/* ────────────  Workshops & webinars (Vedic calendar)  ────────────
+   Add an entry to announce one; an empty list shows the "next gathering" note. */
+
+export const WORKSHOPS: { title: string; date: string; mode: Mode; description: string; href: string }[] = [];
+
+/* ────────────  Mind Mirage Publications  ──────────── */
+
+export type Publication = {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  sanskritTitle?: string;
+  authors: readonly { name: string; role: "Author" | "Translator" | "Editor" }[];
+  publisher: string;
+  year?: number;
+  edition?: string;
+  language?: string;
+  pages?: number;
+  isbn?: string;
+  formats: readonly ("Paperback" | "Hardcover" | "eBook")[];
+  category: "Fiction" | "Scripture & Commentary" | "Translation" | "Yoga & Āyurveda";
+  /** 2:3 portrait cover under /public */
+  cover?: string;
+  coverAlt?: string;
+  cardLine: string;
+  description: readonly string[];
+  contents?: readonly string[];
+  excerpt?: { deva?: string; iast?: string; en: string };
+  authorBio?: string;
+  /** Extra buy links (Amazon, publisher). The cart button shows whenever a price is set. */
+  buyLinks?: readonly { label: string; href: string }[];
+  relatedCourse?: string;
+  status: "published" | "forthcoming";
+  featured?: boolean;
+  priceINR?: number;
+  priceForeignINR?: number;
+  shippingNote?: string;
+};
+
+export const PUBLICATIONS: Publication[] = [
+  {
+    slug: "the-last-lives-of-liliane",
+    title: "The Last Lives of Liliane",
+    subtitle: "A Tale Retold",
+    authors: [{ name: "Obo Adami", role: "Author" }],
+    publisher: "Mind Mirage Publications · Advaita Yoga Institute, Rishikesh, India",
+    language: "English",
+    isbn: "978-81-180972-0-4",
+    formats: ["Paperback"],
+    category: "Fiction",
+    cover: "/publications/the-last-lives-of-liliane.jpg",
+    coverAlt: "The Last Lives of Liliane by Obo Adami, front cover",
+    cardLine: "A tale of divine promises, and the terrible precision with which they are kept.",
+    description: [
+      "Liliane sang to the goddess before she could read. The goddess answered in light on water, in the hum beneath silence, in promises that shaped her life before she understood them.",
+      "She became a queen, married to a king she loved beyond measure. She gave herself so completely to the world they ruled that the sacred fell quiet inside her.",
+      "Then came the war. And the promises revealed their edges.",
+      "Now Liliane must cross a threshold no devotion prepared her for: into former lives she never knew she lived, toward a truth about her husband no wife was ever asked to bear, and beyond the boundaries of who she believed herself to be.",
+      "She asked the goddess for only two things. Both were granted. That was the problem.",
+    ],
+    status: "published",
+    featured: true,
+    priceINR: 599,
+    priceForeignINR: 1500,
+    shippingNote: "Paperback · Ships from Rishikesh",
+  },
+];
+
+/* Published books with a price are sold through the same basket as courses. */
+export const PUBLICATION_PRODUCTS: Course[] = PUBLICATIONS.filter(
+  (b) => b.status === "published" && b.priceINR,
+).map((b) => ({
+  slug: `book-${b.slug}`,
+  title: b.title,
+  deva: b.sanskritTitle ?? "",
+  tradition: "Publication",
+  excerpt: b.cardLine,
+  syllabus: [],
+  duration: b.shippingNote ?? b.formats.join(" · "),
+  prerequisites: "None.",
+  priceINR: b.priceINR as number,
+  priceForeignINR: b.priceForeignINR,
+}));
 
 /* Everything that can be added to the basket. */
 /* Monthly live class variants, linked to a parent recorded course. */
@@ -690,7 +864,7 @@ export const LEVEL_COURSES: Course[] = COURSES.flatMap((c) =>
   })),
 );
 
-export const CATALOG: Course[] = [...COURSES, ...MONTHLY_LIVE, ...ANNUAL_MEMBERSHIP, ...SESSION_COURSES, ...COUNSELLING_SESSION_COURSES, ...BOOK_SETS, ...CONSULTATION_PRODUCTS, ...LEVEL_COURSES];
+export const CATALOG: Course[] = [...COURSES, ...MONTHLY_LIVE, ...ANNUAL_MEMBERSHIP, ...SESSION_COURSES, ...COUNSELLING_SESSION_COURSES, ...BOOK_SETS, ...PUBLICATION_PRODUCTS, ...CONSULTATION_PRODUCTS, ...LEVEL_COURSES];
 
 /* Consultation pricing — single session & bulk pack. */
 export const CONSULTATION_SINGLE = { priceINR: 2000, duration: "45 min" };

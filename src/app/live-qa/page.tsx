@@ -100,7 +100,7 @@ export default function LiveQAPage() {
               Tell me when
             </a>
             <Link
-              href="/blog"
+              href="/articles"
               className="rounded-lg border border-ink/15 px-8 py-3 text-sm text-ink transition-colors hover:border-ink"
             >
               Read the Journal

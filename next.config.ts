@@ -24,6 +24,22 @@ const nextConfig: NextConfig = {
         destination: "https://mindmirageindia.com/:path*",
         permanent: true,
       },
+      // Revisions v2 (Dec 2026): the brief's URLs point at the existing pages,
+      // which keep their ranked URLs.
+      { source: "/offerings", destination: "/programs", permanent: true },
+      { source: "/about", destination: "/about-us", permanent: true },
+      { source: "/reach-us", destination: "/contact", permanent: true },
+      { source: "/brahmavadini", destination: "/vageshwari", permanent: true },
+      { source: "/yoga-sutras", destination: "/programs/sankhya-darshan", permanent: true },
+      // Collaboration removed; Publications takes its place.
+      { source: "/collaboration", destination: "/publications", permanent: true },
+      // Blog renamed to Articles.
+      { source: "/blog", destination: "/articles", permanent: true },
+      { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
+      // Ashtanga Hridayam Series 03 retired; the recorded course replaces it.
+      { source: "/ashtanga-hridayam", destination: "/programs/ayurveda", permanent: true },
+      // Western Philosophy 1-on-1 retired.
+      { source: "/programs/1on1-western-philosophy", destination: "/programs", permanent: true },
       // Counselling merged into Consultation.
       {
         source: "/counselling/:path*",

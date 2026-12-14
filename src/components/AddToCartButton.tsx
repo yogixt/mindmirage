@@ -8,8 +8,10 @@ export default function AddToCartButton({
   slug,
   variant = "primary",
   className = "",
+  label = "Add to basket",
 }: {
   slug: string;
+  label?: string;
   variant?: "primary" | "secondary" | "ghost";
   className?: string;
 }) {
@@ -43,7 +45,7 @@ export default function AddToCartButton({
       className={`inline-flex items-center justify-center gap-2 text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] ${base} ${className}`}
     >
       <ShoppingBag strokeWidth={1.5} className="h-4 w-4" />
-      Add to basket
+      {label}
     </button>
   );
 }

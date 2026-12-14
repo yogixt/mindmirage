@@ -45,9 +45,9 @@ export default function CourseCard({
               {course.tradition}
             </span>
             <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
-              {course.formats && (
+              {(course.mode ?? (course.formats && "Live on Zoom")) && (
                 <span className="rounded-full border border-saffron/25 bg-saffron/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-saffron">
-                  Live on Zoom
+                  {course.mode ?? "Live on Zoom"}
                 </span>
               )}
               {hasLevels && (
@@ -135,7 +135,7 @@ export default function CourseCard({
               {course.duration}
             </span>
             <span className="flex items-center gap-1.5 text-sm font-semibold text-saffron transition-transform duration-300 group-hover:translate-x-1">
-              View course
+              {course.cta ?? "View course"}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform duration-300 group-hover:translate-x-0.5">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

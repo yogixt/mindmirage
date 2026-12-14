@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CourseCard from "@/components/CourseCard";
 import EditorialHeader from "@/components/EditorialHeader";
-import { COURSES, SESSION_COURSES, BOOK_SETS, CONSULTATION_PRODUCTS } from "@/lib/constants";
+import { COURSES, SESSION_COURSES, BOOK_SETS, CONSULTATION_PRODUCTS, WORKSHOPS, type Course } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Indian Philosophy & Yoga Courses Online, Mind Mirage | Rishikesh",
@@ -40,15 +40,74 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProgramsPage() {
-  const liveCourses = COURSES.filter((c) => c.formats);
-  const selfPaced = COURSES.filter((c) => !c.formats);
+const TABS = [
+  { href: "#top", label: "All" },
+  { href: "#live", label: "Live Courses" },
+  { href: "#recorded", label: "Recorded Courses" },
+  { href: "#personal", label: "Personal Classes" },
+  { href: "#workshops", label: "Workshops" },
+  { href: "#consultations", label: "Consultations" },
+];
 
+const bySlug = (slug: string) => COURSES.find((c) => c.slug === slug)!;
+
+const LIVE = ["bhagavad-gita", "advaita-vedanta", "lalita-for-women", "jyotisha"].map(bySlug);
+
+/* Sānkhya + Yoga Sūtras is still one purchasable course; it shows as two
+   cards, and the Yoga Sūtras card lands on the same course page. */
+const sankhya = bySlug("sankhya-darshan");
+const RECORDED: Course[] = [
+  {
+    ...sankhya,
+    title: "Sānkhya Darśan",
+    deva: "सांख्य दर्शन",
+    excerpt:
+      "The oldest enumerative philosophy of India: the twenty-five tattvas, Puruṣa and Prakṛti, and the three guṇas, studied at your own pace.",
+  },
+  {
+    ...sankhya,
+    slug: "yoga-sutras",
+    title: "Yoga Sūtras of Patañjali",
+    deva: "योगसूत्राणि",
+    tradition: "Patañjali's Yoga",
+    excerpt:
+      "The 196 sūtras of Maharṣi Patañjali, from the nature of the mind to kaivalya, unfolded sūtra by sūtra in the traditional way.",
+  },
+  bySlug("ayurveda"),
+  bySlug("buddhism"),
+];
+
+const sessions = (slug: string) => SESSION_COURSES.find((c) => c.slug === `1on1-${slug}`)!;
+const PERSONAL = [
+  sessions("pranayama"),
+  sessions("asanas"),
+  bySlug("meditation"),
+  sessions("shatkarma"),
+  bySlug("yoga-therapy"),
+];
+
+const CONSULTATION_TYPES = [
+  ["Spiritual Consultation", "a private conversation with Guruji on questions of sādhanā, scripture, and life."],
+  ["Jyotiṣa Consultation", "a reading of your birth chart as a mirror of tendencies and possibilities, not a fixed fate."],
+  ["Pre- & Post-natal Consultation", "guidance in yogic practice, routine and Āyurvedic living during and after pregnancy, alongside your medical care."],
+] as const;
+
+function Grid({ courses }: { courses: Course[] }) {
   return (
-    <main className="bg-paper">
+    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {courses.map((c, i) => (
+        <CourseCard key={c.slug} course={c} index={i} />
+      ))}
+    </div>
+  );
+}
+
+export default function ProgramsPage() {
+  return (
+    <main id="top" className="bg-paper">
       <Navbar variant="solid" />
       <PageHero
-        eyebrow="§ 01 · Offerings · स्वाध्याय"
+        eyebrow="Offerings · स्वाध्याय"
         deva="कार्यक्रम"
         title={
           <>
@@ -57,98 +116,146 @@ export default function ProgramsPage() {
         }
         description={
           <>
-            Each course is self paced and held in the gurukulam rhythm: one lesson at
-            a time, an assignment by hand, Acharya Ji&apos;s personal reading.
+            Live courses with the Guru, recorded courses for self-study, personal classes,
+            workshops and consultations, each held in the gurukulam rhythm.
           </>
         }
       />
 
-      {/* Live classes */}
-      <section className="px-6 pb-4 pt-2">
+      {/* Section tabs */}
+      <nav
+        aria-label="Offerings sections"
+        className="sticky top-[60px] z-30 border-y border-ink/5 bg-paper/90 px-6 py-3 backdrop-blur-lg sm:top-[68px]"
+      >
+        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto">
+          {TABS.map((t) => (
+            <a
+              key={t.href}
+              href={t.href}
+              className="shrink-0 rounded-full border border-ink/10 px-4 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-saffron hover:text-saffron"
+            >
+              {t.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section id="live" className="scroll-mt-32 px-6 py-10">
         <div className="mx-auto max-w-6xl">
           <EditorialHeader
-            eyebrow="§ 02 · Live classes · on Zoom"
+            eyebrow="Guru Mukha · गुरुमुख · Live courses"
             title={
               <>
-                Studied <span className="italic text-ink-soft">together.</span>
+                From the <span className="italic text-ink-soft">Guru&apos;s lips.</span>
               </>
             }
-            subtitle="These run as live cohorts on Zoom, and remain available self paced if you prefer your own rhythm."
+            subtitle="Studied together, live on Zoom, with the warmth and direct answers of the Guru-Śiṣya Paramparā."
           />
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {liveCourses.map((c, i) => (
-              <CourseCard key={c.slug} course={c} index={i} />
-            ))}
-          </div>
+          <Grid courses={LIVE} />
         </div>
       </section>
 
-      {/* Self-paced */}
-      <section className="bg-paper-warm px-6 py-10">
+      <section id="recorded" className="scroll-mt-32 bg-paper-warm px-6 py-10">
         <div className="mx-auto max-w-6xl">
           <EditorialHeader
-            eyebrow="§ 03 · Self paced · gurukulam rhythm"
+            eyebrow="Svādhyāya · स्वाध्याय · Recorded courses"
             title={
               <>
                 Studied at your <span className="italic text-ink-soft">own pace.</span>
               </>
             }
-            subtitle="One lesson at a time, an assignment by hand, Acharya Ji's personal reading between each."
+            subtitle="Recorded classes for self-paced study. Each lesson opens as you complete the last."
           />
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {selfPaced.map((c, i) => (
-              <CourseCard key={c.slug} course={c} index={i} />
-            ))}
-          </div>
+          <Grid courses={RECORDED} />
         </div>
       </section>
 
-      {/* 1-on-1 sessions */}
-      <section className="px-6 py-10">
+      <section id="personal" className="scroll-mt-32 px-6 py-10">
         <div className="mx-auto max-w-6xl">
           <EditorialHeader
-            eyebrow="§ 04 · Personal guidance · one to one"
+            eyebrow="Personal classes · one-on-one"
             title={
               <>
-                Eight classes <span className="italic text-ink-soft">each.</span>
+                One teacher, <span className="italic text-ink-soft">one student.</span>
               </>
             }
-            subtitle="Live one to one sessions on Zoom, personal guidance in meditation, pranayama, asanas, Ayurveda, Jyotish, and more."
+            subtitle="Some practices are best learned in the quiet attention of one teacher and one student. Personal classes are shaped around your body, your breath, and the stage of your sādhanā — online, or in person at the Kuṭīr."
           />
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SESSION_COURSES.map((c, i) => (
-              <CourseCard key={c.slug} course={c} index={i} />
-            ))}
-          </div>
+          <Grid courses={PERSONAL} />
         </div>
       </section>
 
-      {/* Consultations */}
-      <section className="bg-paper-warm px-6 py-10">
+      <section id="workshops" className="scroll-mt-32 bg-paper-warm px-6 py-10">
         <div className="mx-auto max-w-6xl">
           <EditorialHeader
-            eyebrow="§ 05 · Consultation · with Guruji"
+            eyebrow="Workshops & webinars"
             title={
               <>
-                One to one <span className="italic text-ink-soft">with Acharya Ji.</span>
+                In rhythm with the <span className="italic text-ink-soft">Vedic calendar.</span>
               </>
             }
-            subtitle="Single sessions and multi-session packs for direct guidance on Zoom."
+            subtitle="Held in rhythm with the Vedic calendar: on festivals, tithis and seasonal turning points, as short, focused gatherings around one text, practice, or observance."
           />
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CONSULTATION_PRODUCTS.map((c, i) => (
-              <CourseCard key={c.slug} course={c} index={i} />
+          {WORKSHOPS.length === 0 ? (
+            <p className="mt-6 rounded-2xl border border-dashed border-ink/15 px-6 py-8 text-center text-sm text-ink-soft">
+              The next gathering will be announced here. Join the mailing list to hear first.
+            </p>
+          ) : (
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {WORKSHOPS.map((w) => (
+                <li key={w.title}>
+                  <Link href={w.href} className="block h-full rounded-2xl border border-ink/[0.06] bg-paper p-6 hover:border-saffron/20">
+                    <div className="flex items-center justify-between">
+                      <span className="eyebrow">{w.date}</span>
+                      <span className="rounded-full border border-saffron/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-saffron">
+                        {w.mode}
+                      </span>
+                    </div>
+                    <p className="display mt-4 text-xl text-ink">{w.title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{w.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section id="consultations" className="scroll-mt-32 px-6 py-10">
+        <div className="mx-auto max-w-6xl">
+          <EditorialHeader
+            eyebrow="Consultations · with Guruji"
+            title={
+              <>
+                A private <span className="italic text-ink-soft">conversation.</span>
+              </>
+            }
+            subtitle="Single sessions and multi-session packs, online or at the Kuṭīr."
+          />
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {CONSULTATION_TYPES.map(([name, line]) => (
+              <li key={name} className="rounded-2xl border border-ink/[0.06] bg-paper-warm p-5">
+                <p className="display text-lg text-ink">{name}</p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{line}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+          <Link
+            href="/consultation"
+            className="mt-5 inline-block rounded-full bg-saffron px-6 py-2.5 text-sm font-semibold text-paper transition-transform hover:scale-[1.03]"
+          >
+            Book a consultation →
+          </Link>
+          <Grid courses={CONSULTATION_PRODUCTS} />
         </div>
       </section>
 
       {/* Booklist CTA */}
-      <section className="px-6 pb-4">
+      <section className="px-6 pb-10">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="flex flex-col justify-center rounded-2xl border border-ink/[0.06] bg-paper-warm p-6 sm:p-8">
-              <p className="eyebrow">§ 06 · Also in our offerings</p>
+              <p className="eyebrow">Also in our offerings</p>
               <h2 className="display mt-3 text-xl text-ink sm:text-2xl">
                 The Booklist, primary texts from the ashram
               </h2>
@@ -168,7 +275,7 @@ export default function ProgramsPage() {
                 <Link
                   key={b.slug}
                   href="/books"
-                  className="group flex items-center justify-between rounded-xl border border-ink/[0.06] bg-paper p-4 transition-all hover:border-saffron/15 hover:shadow-[0_12px_40px_-20px_rgba(192,83,31,0.12)]"
+                  className="group flex items-center justify-between rounded-xl border border-ink/[0.06] bg-paper p-4 transition-all hover:border-saffron/15"
                 >
                   <div>
                     <p className="deva text-base text-ink">{b.deva}</p>
