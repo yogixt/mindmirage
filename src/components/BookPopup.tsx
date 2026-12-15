@@ -77,7 +77,7 @@ export default function BookPopup() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <div aria-hidden className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => close(false)} />
+          <div aria-hidden className="absolute inset-0 bg-ink/35 backdrop-blur-sm" onClick={() => close(false)} />
 
           <motion.div
             role="dialog"
@@ -87,29 +87,42 @@ export default function BookPopup() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: 16 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-indigo-deep text-paper shadow-[0_40px_120px_-30px_rgba(0,0,0,0.8)]"
+            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-paper text-ink shadow-[0_40px_120px_-30px_rgba(192,83,31,0.45)]"
           >
             {/* Gold light behind the cover, and a fine border glow */}
             <div
               aria-hidden
               className="pointer-events-none absolute -left-24 top-1/2 size-[460px] -translate-y-1/2 rounded-full opacity-60 blur-3xl"
-              style={{ background: "radial-gradient(circle, rgba(201,162,39,0.55) 0%, rgba(192,83,31,0.25) 45%, transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, rgba(232,213,160,0.9) 0%, rgba(201,162,39,0.25) 45%, transparent 70%)" }}
             />
-            <div aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-gold/30" />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{ background: "linear-gradient(135deg, rgba(232,213,160,0.18) 0%, transparent 45%, rgba(192,83,31,0.06) 100%)" }}
+            />
+            {/* Lotus watermark */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/mind-mirage-symbol-gold.svg"
+              alt=""
+              aria-hidden
+              className="pointer-events-none absolute -bottom-10 -right-10 size-56 opacity-[0.08]"
+            />
+            <div aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-gold/40" />
 
             <button
               ref={closeBtn}
               type="button"
               onClick={() => close(false)}
               aria-label="Close"
-              className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-paper/10 text-paper/80 transition-colors hover:bg-paper/20 hover:text-paper"
+              className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-ink/5 text-ink-soft transition-colors hover:bg-ink/10 hover:text-ink"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
                 <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </button>
 
-            <div className="relative grid items-center gap-6 p-6 sm:grid-cols-[220px_1fr] sm:gap-10 sm:p-10">
+            <div className="relative grid items-center gap-6 px-6 pb-6 pt-12 sm:grid-cols-[220px_1fr] sm:gap-10 sm:p-10 sm:pt-10">
               {/* Cover */}
               <motion.div
                 className="mx-auto w-32 sm:w-full"
@@ -117,7 +130,7 @@ export default function BookPopup() {
                 animate={reduce ? undefined : { rotate: -3, y: [0, -6, 0] }}
                 transition={{ rotate: { duration: 0.8 }, y: { duration: 5, repeat: Infinity, ease: "easeInOut" } }}
               >
-                <div className="relative aspect-[2/3] overflow-hidden rounded-md shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.08)]">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-md shadow-[0_30px_60px_-20px_rgba(70,45,20,0.55),0_0_0_1px_rgba(0,0,0,0.05)]">
                   {book.cover && (
                     <Image src={book.cover} alt={book.coverAlt ?? book.title} fill sizes="220px" className="object-cover" />
                   )}
@@ -125,7 +138,7 @@ export default function BookPopup() {
                   {!reduce && (
                     <motion.div
                       aria-hidden
-                      className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                      className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent"
                       initial={{ x: "-150%" }}
                       animate={{ x: "350%" }}
                       transition={{ duration: 1.6, delay: 0.6, repeat: Infinity, repeatDelay: 4 }}
@@ -136,8 +149,9 @@ export default function BookPopup() {
 
               {/* Copy */}
               <div className="text-center sm:text-left">
-                <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
-                  <span className="size-1.5 animate-pulse rounded-full bg-gold" aria-hidden />
+                <p className="deva text-lg text-gold">॥ प्रकाशन ॥</p>
+                <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold-soft/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-clay">
+                  <span className="size-1.5 animate-pulse rounded-full bg-saffron" aria-hidden />
                   New · Mind Mirage Publications
                 </p>
                 <h2
@@ -147,17 +161,17 @@ export default function BookPopup() {
                 >
                   {book.title}
                 </h2>
-                {book.subtitle && <p className="sanskrit-italic mt-2 text-lg text-gold-soft">{book.subtitle}</p>}
-                <p className="mt-1 text-sm text-paper/60">by {book.authors.map((a) => a.name).join(", ")}</p>
-                <p className="mt-4 text-base leading-relaxed text-paper/85 sm:text-lg">
+                {book.subtitle && <p className="sanskrit-italic mt-2 text-lg text-saffron">{book.subtitle}</p>}
+                <p className="mt-1 text-sm text-ink-soft">by {book.authors.map((a) => a.name).join(", ")}</p>
+                <p className="mt-4 text-base leading-relaxed text-ink sm:text-lg">
                   “{book.cardLine}”
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:justify-start">
-                  <span className="display text-4xl text-paper">
+                  <span className="display text-4xl text-ink">
                     <RegionPrice inr={book.priceINR!} foreignInr={book.priceForeignINR} />
                   </span>
-                  {book.shippingNote && <span className="text-xs text-paper/55">{book.shippingNote}</span>}
+                  {book.shippingNote && <span className="text-xs text-ink-faint">{book.shippingNote}</span>}
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
@@ -167,7 +181,7 @@ export default function BookPopup() {
                   <Link
                     href={`/publications/${book.slug}`}
                     onClick={() => setOpen(false)}
-                    className="rounded-xl border border-paper/20 px-6 py-3 text-sm font-semibold text-paper transition-colors hover:border-gold hover:text-gold"
+                    className="rounded-xl border border-ink/15 bg-paper/70 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-saffron hover:text-saffron"
                   >
                     Read about the book
                   </Link>
@@ -176,7 +190,7 @@ export default function BookPopup() {
                 <button
                   type="button"
                   onClick={() => close(true)}
-                  className="mt-5 text-xs text-paper/45 underline-offset-4 hover:text-paper/80 hover:underline"
+                  className="mt-5 text-xs text-ink-faint underline-offset-4 hover:text-ink hover:underline"
                 >
                   Not now
                 </button>
