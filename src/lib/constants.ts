@@ -87,7 +87,7 @@ export const NAV_FOOTER_ENGAGE = [
 ] as const;
 
 export const FOOTER_TRUST_LINE =
-  "An initiative by women, for women · Rooted in classical texts · Guru-Śiṣya Paramparā";
+  "An initiative by women, for women · Rooted in classical texts";
 
 /* ────────────  Team (About · #team)  ────────────
    Add members as the client sends names, roles, photos and bios. */

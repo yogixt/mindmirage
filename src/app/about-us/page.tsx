@@ -71,8 +71,8 @@ export default function AboutPage() {
         </p>
         <p>
           Mind Mirage exists to help that mirror become clear. We are a place of svādhyāya — of
-          study, reflection and practice — rooted in the scriptures of Bhārata and the living
-          transmission of Guru-Śiṣya Paramparā.
+          study, reflection and practice — rooted in the scriptures of Bhārata and their living
+          transmission from teacher to student.
         </p>
       </Block>
 
@@ -142,12 +142,11 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[260px_1fr]">
           <GurujiFrame />
           <div>
-            <p className="eyebrow text-saffron">Our Guru · गुरु</p>
+            <p className="eyebrow text-saffron">Founder · Ācārya</p>
             <h2 className="display mt-3 text-3xl text-ink sm:text-4xl">{SITE.founder}</h2>
             <p className="mt-4 text-lg leading-relaxed text-ink-soft">
               A teacher in the Advaita lineage of Adi Shankarācārya, weaving Yoga, Vedānta and
-              Sanskrit into the contemporary sādhak&apos;s life, in the warmth of the Guru-Śiṣya
-              Paramparā. She founded Mind Mirage at Advaita Sādhanā Kuṭīr, Rishikesh.
+              Sanskrit into the contemporary sādhak&apos;s life. She founded Mind Mirage at Advaita Sādhanā Kuṭīr, Rishikesh.
             </p>
             <Link
               href="/sit-with-guruji"

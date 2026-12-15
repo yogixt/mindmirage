@@ -221,8 +221,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft sm:text-xl">
               Mind Mirage is an initiative by women, for women — a space where the scriptural wisdom
-              of Bhārata is studied, contemplated and lived. Rooted in Guru-Śiṣya Paramparā and
-              grounded in the classical texts, we exist so that every woman who seeks this knowledge
+              of Bhārata is studied, contemplated and lived. Grounded in the classical texts, we exist so that every woman who seeks this knowledge
               may find a teacher, a community, and a path home to herself.
             </p>
             <Link
@@ -240,15 +239,14 @@ export default function HomePage() {
             <GurujiFrame />
             <div>
               <p className="eyebrow">
-                Our Guru · <span className="deva normal-case tracking-normal">गुरु</span>
+                Founder · Ācārya
               </p>
               <h2 className="display mt-3 text-4xl text-ink sm:text-5xl" style={{ letterSpacing: "-0.02em" }}>
                 Acharya Dr. Bhagyashree <span className="italic text-saffron">Joshi Ji</span>
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
                 A teacher in the Advaita lineage of Adi Shankarācārya, weaving Yoga, Vedānta, and
-                Sanskrit into the contemporary sādhak&apos;s life, in the warmth of the Guru-Śiṣya
-                Paramparā.
+                Sanskrit into the contemporary sādhak&apos;s life, in the warmth of a living tradition.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link

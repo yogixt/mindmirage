@@ -87,7 +87,7 @@ const PERSONAL = [
 ];
 
 const CONSULTATION_TYPES = [
-  ["Spiritual Consultation", "a private conversation with Guruji on questions of sādhanā, scripture, and life."],
+  ["Spiritual Consultation", "a private conversation with Acharya Ji on questions of sādhanā, scripture, and life."],
   ["Jyotiṣa Consultation", "a reading of your birth chart as a mirror of tendencies and possibilities, not a fixed fate."],
   ["Pre- & Post-natal Consultation", "guidance in yogic practice, routine and Āyurvedic living during and after pregnancy, alongside your medical care."],
 ] as const;
@@ -116,7 +116,7 @@ export default function ProgramsPage() {
         }
         description={
           <>
-            Live courses with the Guru, recorded courses for self-study, personal classes,
+            Live courses, recorded courses for self-study, personal classes,
             workshops and consultations, each held in the gurukulam rhythm.
           </>
         }
@@ -143,13 +143,13 @@ export default function ProgramsPage() {
       <section id="live" className="scroll-mt-32 px-6 py-10">
         <div className="mx-auto max-w-6xl">
           <EditorialHeader
-            eyebrow="Guru Mukha · गुरुमुख · Live courses"
+            eyebrow="Live courses · on Zoom"
             title={
               <>
-                From the <span className="italic text-ink-soft">Guru&apos;s lips.</span>
+                Studied <span className="italic text-ink-soft">together, live.</span>
               </>
             }
-            subtitle="Studied together, live on Zoom, with the warmth and direct answers of the Guru-Śiṣya Paramparā."
+            subtitle="Live classes on Zoom, with direct answers and personal attention in every session."
           />
           <Grid courses={LIVE} />
         </div>
@@ -224,7 +224,7 @@ export default function ProgramsPage() {
       <section id="consultations" className="scroll-mt-32 px-6 py-10">
         <div className="mx-auto max-w-6xl">
           <EditorialHeader
-            eyebrow="Consultations · with Guruji"
+            eyebrow="Consultations"
             title={
               <>
                 A private <span className="italic text-ink-soft">conversation.</span>
