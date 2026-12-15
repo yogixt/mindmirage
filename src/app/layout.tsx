@@ -4,6 +4,7 @@ import "./globals.css";
 import Tejas from "@/components/Tejas";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ContributeButton from "@/components/ContributeButton";
+import BookPopup from "@/components/BookPopup";
 import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/lib/cart";
 import { SITE } from "@/lib/constants";
@@ -109,6 +110,7 @@ export default function RootLayout({
             <Tejas />
             <WhatsAppButton />
             <ContributeButton />
+            <BookPopup />
           </CartProvider>
         </AuthProvider>
       </body>
